@@ -1,0 +1,22 @@
+[Unit]
+Description=Nova Agent Discord Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=nova
+Group=nova
+WorkingDirectory=/home/nova/nova-agent
+ExecStart=/home/nova/nova-agent/venv/bin/python bot.py
+Restart=on-failure
+RestartSec=10s
+StartLimitIntervalSec=120s
+StartLimitBurst=5
+Environment=PYTHONUNBUFFERED=1
+TimeoutStopSec=30
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=nova-agent
+
+[Install]
+WantedBy=multi-user.target
