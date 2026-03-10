@@ -49,8 +49,8 @@ def _load_run_log() -> dict:
 
 
 def _discover_weeks() -> list[Path]:
-    """Return sorted week folders from nova-briefs/."""
-    briefs_root = config.NOVA_QUEUE_REPO_DIR / "nova-briefs"
+    """Return sorted week folders from pulse-briefs/."""
+    briefs_root = config.NOVA_QUEUE_REPO_DIR / "pulse-briefs"
     if not briefs_root.exists():
         return []
     return sorted(briefs_root.glob("week-*"))
@@ -58,7 +58,7 @@ def _discover_weeks() -> list[Path]:
 
 def _count_scripted(week_name: str) -> tuple[int, int]:
     """Return (total_briefs, scripted_count) for a week."""
-    briefs_dir = config.NOVA_QUEUE_REPO_DIR / "nova-briefs" / week_name
+    briefs_dir = config.NOVA_QUEUE_REPO_DIR / "pulse-briefs" / week_name
     scripts_dir = config.NOVA_QUEUE_REPO_DIR / "nova-scripts" / week_name
 
     briefs = list(briefs_dir.glob("*.md")) if briefs_dir.exists() else []
@@ -70,10 +70,10 @@ def _count_scripted(week_name: str) -> tuple[int, int]:
 
 def _find_brief(name: str, week: str | None = None) -> tuple[str, str] | None:
     """
-    Partial match on brief filename across nova-briefs/.
+    Partial match on brief filename across pulse-briefs/.
     Returns (week_folder_name, filename) or None.
     """
-    briefs_root = config.NOVA_QUEUE_REPO_DIR / "nova-briefs"
+    briefs_root = config.NOVA_QUEUE_REPO_DIR / "pulse-briefs"
     if not briefs_root.exists():
         return None
 
@@ -114,7 +114,7 @@ def _latest_week() -> str | None:
 
 def _read_brief_file(week_name: str, filename: str) -> str:
     """Read raw content of a brief .md file."""
-    path = config.NOVA_QUEUE_REPO_DIR / "nova-briefs" / week_name / filename
+    path = config.NOVA_QUEUE_REPO_DIR / "pulse-briefs" / week_name / filename
     if path.exists():
         return path.read_text(encoding="utf-8")
     return ""
@@ -354,7 +354,7 @@ async def nova_run_latest(interaction: discord.Interaction):
     week_name = _latest_week()
     if not week_name:
         await interaction.followup.send(
-            embed=discord.Embed(title="No Weeks Found", description="nova-briefs/ is empty.", color=EMBED_RED)
+            embed=discord.Embed(title="No Weeks Found", description="pulse-briefs/ is empty.", color=EMBED_RED)
         )
         return
 
@@ -505,7 +505,7 @@ async def nova_list_weeks(interaction: discord.Interaction):
 
     if not weeks:
         await interaction.followup.send(
-            embed=discord.Embed(title="No Weeks", description="nova-briefs/ is empty or not synced.", color=EMBED_RED)
+            embed=discord.Embed(title="No Weeks", description="pulse-briefs/ is empty or not synced.", color=EMBED_RED)
         )
         return
 
@@ -531,7 +531,7 @@ async def nova_list_briefs(interaction: discord.Interaction, week: str):
     await interaction.response.defer()
     await _auto_sync()
 
-    briefs_dir = config.NOVA_QUEUE_REPO_DIR / "nova-briefs" / week
+    briefs_dir = config.NOVA_QUEUE_REPO_DIR / "pulse-briefs" / week
     if not briefs_dir.exists():
         await interaction.followup.send(
             embed=discord.Embed(

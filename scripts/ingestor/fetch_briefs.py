@@ -44,10 +44,10 @@ def sync_repo() -> Path:
 
 
 def discover_week_folders() -> list[Path]:
-    """Return all nova-briefs/week-* folders, sorted lexicographically (chronological)."""
-    briefs_root = config.NOVA_QUEUE_REPO_DIR / "nova-briefs"
+    """Return all pulse-briefs/week-* folders, sorted lexicographically (chronological)."""
+    briefs_root = config.NOVA_QUEUE_REPO_DIR / "pulse-briefs"
     if not briefs_root.exists():
-        log.warning("nova-briefs/ not found in repo", path=str(briefs_root))
+        log.warning("pulse-briefs/ not found in repo", path=str(briefs_root))
         return []
 
     folders = sorted(briefs_root.glob("week-*"))

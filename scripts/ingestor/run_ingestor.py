@@ -46,7 +46,7 @@ def main() -> None:
     # 2. Determine target week folder
     week_folders = discover_week_folders()
     if not week_folders:
-        log.error("No week folders found in nova-briefs/")
+        log.error("No week folders found in pulse-briefs/")
         sys.exit(1)
 
     if args.week:
