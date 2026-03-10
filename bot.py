@@ -217,7 +217,7 @@ async def _run_pipeline(args: list[str]) -> tuple[int, str]:
 
 
 async def _auto_sync() -> None:
-    """Pull nova-queue repo silently before any command. Logs errors but never raises."""
+    """Pull git-agents-sync repo silently before any command. Logs errors but never raises."""
     loop = asyncio.get_event_loop()
     try:
         from scripts.ingestor.fetch_briefs import sync_repo
@@ -799,7 +799,7 @@ async def nova_export_week(interaction: discord.Interaction, week: str):
 # Group D — Utility
 # ---------------------------------------------------------------------------
 
-@tree.command(name="nova-sync", description="Pull latest briefs from nova-queue repo.")
+@tree.command(name="nova-sync", description="Pull latest briefs from git-agents-sync repo.")
 async def nova_sync(interaction: discord.Interaction):
     await interaction.response.defer()
 
@@ -809,7 +809,7 @@ async def nova_sync(interaction: discord.Interaction):
         await loop.run_in_executor(_executor, sync_repo)
         embed = discord.Embed(
             title="Sync Complete",
-            description="nova-queue repo pulled successfully.",
+            description="git-agents-sync repo pulled successfully.",
             color=EMBED_GREEN,
         )
     except Exception as exc:

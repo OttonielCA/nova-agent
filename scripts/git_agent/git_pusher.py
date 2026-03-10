@@ -1,7 +1,7 @@
 """
 scripts/git_agent/git_pusher.py — Phase 6 git operations.
 
-Copies rendered .md files from output-queue into nova-queue-repo/nova-scripts/,
+Copies rendered .md files from output-queue into git-agents-sync-repo/nova-scripts/,
 then commits and pushes to GitHub.
 """
 
@@ -27,13 +27,13 @@ def _git(args: list[str], cwd: Path) -> subprocess.CompletedProcess:
 
 def _authenticated_remote() -> str:
     """Inject token into remote URL for push only — never stored in git config."""
-    url = config.NOVA_REPO_URL  # https://github.com/OttonielCA/nova-queue.git
+    url = config.NOVA_REPO_URL  # https://github.com/OttonielCA/git-agents-sync.git
     return url.replace("https://", f"https://{config.GITHUB_TOKEN}@")
 
 
 def push_briefs(briefs: list[dict]) -> tuple[int, int]:
     """
-    Copy rendered .md files into nova-queue-repo/nova-scripts/ and push.
+    Copy rendered .md files into git-agents-sync-repo/nova-scripts/ and push.
     Returns (pushed_count, failed_count).
     """
     repo_dir = config.NOVA_QUEUE_REPO_DIR
@@ -41,7 +41,7 @@ def push_briefs(briefs: list[dict]) -> tuple[int, int]:
     # 1. Verify repo exists
     if not repo_dir.exists():
         log.error(
-            "nova-queue-repo not found — run ingestor first",
+            "git-agents-sync-repo not found — run ingestor first",
             path=str(repo_dir),
         )
         return 0, len(briefs)

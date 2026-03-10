@@ -1,5 +1,5 @@
 """
-scripts/ingestor/fetch_briefs.py — Clone/pull nova-queue repo and discover brief files.
+scripts/ingestor/fetch_briefs.py — Clone/pull git-agents-sync repo and discover brief files.
 """
 
 from pathlib import Path
@@ -21,7 +21,7 @@ def _build_auth_url() -> str:
 
 
 def sync_repo() -> Path:
-    """Clone nova-queue repo if not present, otherwise pull latest.
+    """Clone git-agents-sync repo if not present, otherwise pull latest.
 
     Returns the path to the local repo root.
     Raises on failure — caller should fail fast.
@@ -30,12 +30,12 @@ def sync_repo() -> Path:
     auth_url = _build_auth_url()
 
     if repo_dir.exists() and (repo_dir / ".git").exists():
-        log.info("Pulling nova-queue repo", path=str(repo_dir))
+        log.info("Pulling git-agents-sync repo", path=str(repo_dir))
         repo = git.Repo(repo_dir)
         repo.remotes.origin.pull()
         log.info("Pull complete")
     else:
-        log.info("Cloning nova-queue repo", dest=str(repo_dir))
+        log.info("Cloning git-agents-sync repo", dest=str(repo_dir))
         repo_dir.parent.mkdir(parents=True, exist_ok=True)
         git.Repo.clone_from(auth_url, repo_dir)
         log.info("Clone complete")

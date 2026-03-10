@@ -23,7 +23,7 @@ if [ ! -f "$ENV_FILE" ]; then
     echo "  GITHUB_TOKEN=<your token>"
     echo "  DISCORD_BOT_TOKEN=<your token>"
     echo "  DISCORD_CHANNEL_ID=<channel id>"
-    echo "  NOVA_REPO_URL=https://github.com/OttonielCA/nova-queue.git"
+    echo "  NOVA_REPO_URL=https://github.com/OttonielCA/git-agents-sync.git"
     echo ""
     echo "Then run:  chmod 600 $ENV_FILE"
     exit 1

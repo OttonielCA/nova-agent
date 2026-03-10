@@ -36,7 +36,7 @@ NOVA_REPO_URL = os.environ["NOVA_REPO_URL"]
 
 # --- Workspace paths ---
 WORKSPACE_DIR = ROOT_DIR / "workspace"
-NOVA_QUEUE_REPO_DIR = WORKSPACE_DIR / "nova-queue-repo"
+NOVA_QUEUE_REPO_DIR = WORKSPACE_DIR / "git-agents-sync-repo"
 INGESTED_BRIEFS = WORKSPACE_DIR / "ingested_briefs.json"
 ANALYZED_BRIEFS = WORKSPACE_DIR / "analyzed_briefs.json"
 GENERATED_SCRIPTS = WORKSPACE_DIR / "generated_scripts.json"

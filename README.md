@@ -30,12 +30,12 @@ Ingestor → Analyzer → Writer → Packager → Renderer → Git Push → Disc
 
 | Phase | Description |
 |-------|-------------|
-| **Ingestor** | Clones/pulls the `nova-queue` repo, discovers week folders, parses YAML frontmatter from `.md` briefs |
+| **Ingestor** | Clones/pulls the `git-agents-sync` repo, discovers week folders, parses YAML frontmatter from `.md` briefs |
 | **Analyzer** | Scores each brief for virality via LLM, plans durations and word-count targets per platform |
 | **Writer** | Generates hooks, tension builders, 3-beat body arcs, peak moments, and CTAs; subdivides long sections into 3–10 second `visual_scenes` for video generation |
 | **Packager** | Creates platform-specific titles, descriptions, and hashtags with virality checks |
 | **Renderer** | Assembles final `.md` output files with `visual_scenes` YAML frontmatter, inline beat markers in the Full Script, and all platform packages |
-| **Git Push** | Commits and pushes scripts to the `nova-queue` GitHub repo |
+| **Git Push** | Commits and pushes scripts to the `git-agents-sync` GitHub repo |
 | **Discord Notify** | Sends run summary and top script previews to Discord |
 
 ---
@@ -68,7 +68,7 @@ nova-agent/
 │   └── nova-agent.service  # systemd service file
 │
 └── workspace/              # Runtime data (gitignored)
-    ├── nova-queue-repo/    # Cloned GitHub queue repo
+    ├── git-agents-sync-repo/    # Cloned GitHub queue repo
     ├── ingested_briefs.json
     ├── analyzed_briefs.json
     ├── generated_scripts.json
@@ -170,7 +170,7 @@ Beat text is sourced directly from `visual_scenes` — no re-splitting at render
 ### 1. Clone & Install
 
 ```bash
-git clone https://github.com/OttonielCA/nova-queue.git
+git clone https://github.com/OttonielCA/nova-agent.git
 cd nova-agent
 
 python -m venv venv
@@ -192,7 +192,7 @@ OPENROUTER_API_KEY_NOVA="sk-or-v1-..."
 GITHUB_TOKEN="ghp_..."
 DISCORD_BOT_TOKEN="..."
 DISCORD_CHANNEL_ID="..."
-NOVA_REPO_URL="https://github.com/YourUser/nova-queue.git"
+NOVA_REPO_URL="https://github.com/YourUser/git-agents-sync.git"
 ```
 
 ### 3. Verify Configuration
