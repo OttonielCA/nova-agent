@@ -10,9 +10,10 @@ import lib.logger as log
 from scripts.writer.hooks import generate_hooks
 from scripts.writer.arc_builder import build_arc
 from scripts.writer.cta_builder import build_cta
+from scripts.writer.timing import calculate_timing, calculate_visual_scenes
 
 
-def generate_script(brief: dict) -> dict:
+def generate_script(brief: dict, skip_timing: bool = False) -> dict:
     """
     Run all 3 LLM calls for a single brief and return the enriched script dict.
 
@@ -62,6 +63,22 @@ def generate_script(brief: dict) -> dict:
 
     actual_word_count = len(raw.split())
 
+    # Build timed scenes (unless skipped)
+    timed_scenes = []
+    if not skip_timing:
+        section_texts = {
+            "HOOK":    best_hook,
+            "TENSION": arc["tension_builder"],
+            "BODY":    arc["body"],
+            "PEAK":    arc["peak_reveal"],
+            "CTA":     cta_text,
+        }
+        timed_scenes = calculate_timing(section_texts, target_duration_sec)
+
+    visual_scenes = []
+    if not skip_timing:
+        visual_scenes = calculate_visual_scenes(timed_scenes)
+
     if actual_word_count > target_word_count * 1.10:
         log.warning(
             "Script exceeds target word count by >10%",
@@ -80,5 +97,7 @@ def generate_script(brief: dict) -> dict:
             "actual_word_count": actual_word_count,
             "labeled": labeled,
             "raw": raw,
+            "timed_scenes": timed_scenes,
+            "visual_scenes": visual_scenes,
         },
     }

@@ -68,6 +68,7 @@ def main() -> None:
     parser.add_argument("--week", metavar="FOLDER_NAME", help="Week folder to process")
     parser.add_argument("--brief", metavar="FILENAME", help="Single brief filename to process")
     parser.add_argument("--dry-run", action="store_true", help="Skip git_push and discord_notify")
+    parser.add_argument("--skip-timing", action="store_true", help="Disable timed scene calculation and rendering")
     parser.add_argument(
         "--phase",
         metavar="NAME",
@@ -82,6 +83,8 @@ def main() -> None:
         passthrough_args += ["--week", args.week]
     if args.brief:
         passthrough_args += ["--brief", args.brief]
+    if args.skip_timing:
+        passthrough_args += ["--skip-timing"]
 
     # Select phases to run
     if args.phase:

@@ -23,6 +23,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Nova Phase 3 — Writer")
     parser.add_argument("--week", metavar="FOLDER_NAME", help="e.g. week-10_2026-03-07")
     parser.add_argument("--brief", metavar="FILENAME", help="e.g. 75_ai-website-prompts.md")
+    parser.add_argument("--skip-timing", action="store_true", help="Disable timed scene calculation")
     args = parser.parse_args()
 
     log.info("=== Phase 3: Writer starting ===")
@@ -87,7 +88,7 @@ def main() -> None:
             continue
 
         try:
-            result = generate_script(brief)
+            result = generate_script(brief, skip_timing=args.skip_timing)
             generated.append(result)
             log.info(
                 "Generated script",

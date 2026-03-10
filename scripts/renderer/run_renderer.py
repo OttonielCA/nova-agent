@@ -22,6 +22,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Nova Phase 5 — Renderer")
     parser.add_argument("--week", metavar="FOLDER_NAME", help="e.g. week-10_2026-03-07")
     parser.add_argument("--brief", metavar="FILENAME", help="e.g. 94_openai-hallucinations-inevitable.md")
+    parser.add_argument("--skip-timing", action="store_true", help="Disable timed scene rendering")
     args = parser.parse_args()
 
     log.info("=== Phase 5: Renderer starting ===")
@@ -74,7 +75,7 @@ def main() -> None:
         filename = brief.get("brief_filename", f"brief_{i}.md")
 
         try:
-            markdown = render(brief)
+            markdown = render(brief, skip_timing=args.skip_timing)
             output_path = config.OUTPUT_QUEUE_DIR / filename
             output_path.write_text(markdown, encoding="utf-8")
             rendered += 1

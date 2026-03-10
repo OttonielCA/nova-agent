@@ -246,8 +246,8 @@ def _build_run_embed(returncode: int, args: list[str], output: str) -> discord.E
     embed.add_field(name="Command", value=f"`nova.py {args_str}`", inline=False)
 
     if output:
-        # Show last 1500 chars for debugging on failure, 500 on success
-        limit = 1500 if returncode != 0 else 500
+        # Discord embed field limit is 1024 chars; code block markers add 8 chars overhead
+        limit = 1016 if returncode != 0 else 500
         shown = output[-limit:] if len(output) > limit else output
         embed.add_field(name="Output", value=f"```\n{shown}\n```", inline=False)
 
