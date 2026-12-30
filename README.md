@@ -319,4 +319,4 @@ Affected: `_build_run_embed()` in `bot.py`.
 
 ## 📄 License
 
-This project is proprietary. All rights reserved.
+This project is licensed under the [MIT License](LICENSE).
